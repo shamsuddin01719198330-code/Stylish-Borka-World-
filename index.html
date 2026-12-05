@@ -209,9 +209,9 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
 
     <form id="orderForm" novalidate>
       <div class="card sec-purple">
-        <h3>🏬 পার্টি / দোকানের তথ্য</h3>
+        <h3>🏬 কাস্টমারের তথ্য</h3>
         <div class="grid2">
-          <div class="full"><label>আপনার / দোকানের নাম <span class="req">*</span></label><input id="f_contact" placeholder="যেমন: মা স্টোর — করিম"></div>
+          <div class="full"><label>কাস্টমারের নাম <span class="req">*</span></label><input id="f_contact" placeholder="যেমন: করিম উদ্দিন"></div>
           <div><label>মোবাইল <span class="req">*</span></label><input id="f_mobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
           <div><label>বিকল্প মোবাইল</label><input id="f_alt" type="tel" inputmode="numeric" placeholder="ঐচ্ছিক"></div>
           <div><label>কাঙ্ক্ষিত ডেলিভারি তারিখ</label><input id="f_prefdate" type="date"></div>
@@ -401,7 +401,7 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
   <div class="modal-inner" style="max-width:600px">
     <h3 style="color:var(--navy);margin-bottom:8px">✏️ অর্ডার এডিট — <span id="editOrderNo"></span></h3>
     <div class="grid2">
-      <div class="full"><label>আপনার / দোকানের নাম <span class="req">*</span></label><input id="e_contact"></div>
+      <div class="full"><label>কাস্টমারের নাম <span class="req">*</span></label><input id="e_contact"></div>
       <div><label>মোবাইল <span class="req">*</span></label><input id="e_mobile" inputmode="numeric"></div>
       <div><label>বিকল্প মোবাইল</label><input id="e_alt" inputmode="numeric"></div>
       <div><label>এলাকা</label><select id="e_area"></select></div>
@@ -568,7 +568,7 @@ function addItemRow(data){
     '<button type="button" class="item-del" title="মুছুন">✕</button></div>' +
     '<div class="grid2">' +
     '<div class="full"><label>পণ্যের নাম / ডিজাইন কোড <span class="req">*</span></label><input class="i_name" placeholder="যেমন: B-104 নেভাল আবায়া"></div>' +
-    '<div><label>কাপড়</label><input class="i_fabric" placeholder="ঐচ্ছিক"></div>' +
+    '<div><label>ডিটেইলস</label><input class="i_fabric" placeholder="যেমন: জর্জেট, ফুল স্লিভ"></div>' +
     '<div><label>সাইজ</label><input class="i_size" placeholder="যেমন: ৫২"></div>' +
     '<div><label>রং</label><input class="i_color" placeholder="যেমন: কালো/নেভি"></div>' +
     '<div><label>পরিমাণ (পিস) <span class="req">*</span></label><input class="i_qty" inputmode="numeric" placeholder="০"></div>' +
@@ -643,7 +643,7 @@ $("orderForm").addEventListener("submit", function(e){
   e.preventDefault();
   var c = calc();
   var errs = [];
-  if (!$("f_contact").value.trim()) errs.push("আপনার / দোকানের নাম লিখুন");
+  if (!$("f_contact").value.trim()) errs.push("কাস্টমারের নাম লিখুন");
   if (!phoneOk($("f_mobile").value)) errs.push("সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");
   if (!$("f_district").value.trim()) errs.push("জেলার নাম লিখুন");
   if (!$("f_thana").value.trim()) errs.push("থানা / উপজেলার নাম লিখুন");
@@ -708,8 +708,7 @@ function buildWaMessage(o){
   L.push("━━━━━━━━━━━━━━");
   L.push("অর্ডার নং: " + o.orderNo);
   L.push("তারিখ: " + new Date(o.createdAt).toLocaleString("en-GB"));
-  L.push("দোকান/পার্টি: " + o.party);
-  L.push("যোগাযোগ: " + o.contact);
+  L.push("কাস্টমার নাম: " + o.party);
   L.push("মোবাইল: " + o.mobile + (o.alt ? " / " + o.alt : ""));
   L.push("এলাকা: " + (o.area === "inside" ? "ঢাকার ভিতরে" : "ঢাকার বাইরে"));
   L.push("জেলা: " + o.district + " | থানা: " + o.thana);
@@ -720,7 +719,7 @@ function buildWaMessage(o){
   for (var i = 0; i < o.items.length; i++){
     var it = o.items[i];
     var s = (i + 1) + ") " + it.name;
-    if (it.fabric) s += " | কাপড়: " + it.fabric;
+    if (it.fabric) s += " | ডিটেইলস: " + it.fabric;
     if (it.size) s += " | সাইজ: " + it.size;
     if (it.color) s += " | রং: " + it.color;
     s += " | " + it.qty + " পিস x " + it.price + " = " + (it.qty * it.price) + " Tk";
@@ -780,7 +779,7 @@ function renderInvoice(o){
   var cod = o.payment === "cod" ? o.due : 0;
   var rows = o.items.map(function(it, i){
     var det = esc(it.name);
-    if (it.fabric) det += '<br><small>কাপড়: ' + esc(it.fabric) + '</small>';
+    if (it.fabric) det += '<br><small>ডিটেইলস: ' + esc(it.fabric) + '</small>';
     if (it.size) det += '<small> | সাইজ: ' + esc(it.size) + '</small>';
     if (it.color) det += '<small> | রং: ' + esc(it.color) + '</small>';
     return '<tr><td>' + toBn(i + 1) + '</td><td>' + det + '</td><td class="num">' + toBn(it.qty) + '</td><td class="num">' + taka(it.price) + '</td><td class="num">' + taka(it.qty * it.price) + '</td></tr>';
@@ -941,7 +940,7 @@ function parseWaMessage(txt){
     }
     return "";
   }
-  var party = pick("দোকানপার্টি", "দোকান/পার্টি", "দোকান", "পার্টি", "party", "shop");
+  var party = pick("কাস্টমার নাম", "কাস্টমার নেম", "কাস্টমারনাম", "কাস্টমার", "দোকানপার্টি", "দোকান/পার্টি", "দোকান", "পার্টি", "party", "shop", "customer");
   var mobile = toEn(pick("মোবাইল", "mobile", "phone")).replace(/\D/g, "").slice(0, 11);
   var orderNo = pick("অর্ডার নং", "অর্ডার", "order no", "order");
   if (!party && !mobile && !orderNo) return null;
@@ -1149,7 +1148,7 @@ function addEditItem(d){
     '<div class="ir-head"><b>🧕 পণ্য</b><button type="button" class="item-del">✕</button></div>' +
     '<div class="grid2">' +
     '<div class="full"><label>নাম / ডিজাইন কোড</label><input class="e_name"></div>' +
-    '<div><label>কাপড়</label><input class="e_fabric"></div>' +
+    '<div><label>ডিটেইলস</label><input class="e_fabric"></div>' +
     '<div><label>সাইজ</label><input class="e_size"></div>' +
     '<div><label>রং</label><input class="e_color"></div>' +
     '<div><label>পিস</label><input class="e_qty" inputmode="numeric"></div>' +
