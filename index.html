@@ -19,14 +19,15 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:14px}
-body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:linear-gradient(180deg,#f6f7fc 0%,#eef1f9 100%);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:6px 10px;width:100%;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,160,23,.18)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.16);transition:border-color .15s,box-shadow .15s}
+input,select,textarea{transition:border-color .15s}
 label{font-size:.78rem;font-weight:600;color:var(--ink2);display:block;margin:0 0 3px}
 label .req{color:var(--red)}
 h2.page-title{font-size:1.15rem;display:flex;align-items:center;gap:8px;margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px;margin-bottom:10px;box-shadow:0 1px 3px rgba(13,42,102,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;box-shadow:0 2px 8px rgba(13,42,102,.07)}
 .card.sec-purple{border-top:3px solid var(--purple)} .card.sec-purple h3{color:var(--purple)}
 .card.sec-orange{border-top:3px solid var(--orange)} .card.sec-orange h3{color:var(--orange)}
 .card.sec-green{border-top:3px solid var(--green)} .card.sec-green h3{color:var(--green)}
@@ -38,8 +39,8 @@ h2.page-title{font-size:1.15rem;display:flex;align-items:center;gap:8px;margin:0
 .full{grid-column:1/-1}
 
 /* HEADER */
-header{background:linear-gradient(135deg,var(--navy) 60%,var(--navy2));color:#fff;padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--gold)}
-header img.logo{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--gold);object-fit:contain}
+header{background:linear-gradient(135deg,var(--navy) 55%,var(--navy2) 100%);color:#fff;padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgba(13,42,102,.35)}
+header img.logo{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--gold);object-fit:contain;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
 .hdr-txt{flex:1;min-width:0}
 .hdr-txt b{display:block;font-size:1rem;line-height:1.2;color:#fff}
 .hdr-txt small{color:var(--gold2);font-size:.7rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,7 +57,7 @@ header img.logo{width:42px;height:42px;border-radius:50%;background:#fff;border:
 #sidebar .side-head b{display:block;color:#fff;margin-top:6px;font-size:.95rem}
 #sidebar .side-head small{color:var(--gold2);font-size:.68rem}
 #sidebar nav{flex:1;overflow-y:auto;padding:8px 0}
-.nav-btn{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;color:#dfe6ff;padding:11px 16px;font-size:.95rem;text-align:left;border-left:4px solid transparent}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;color:#dfe6ff;padding:11px 16px;font-size:.95rem;text-align:left;border-left:4px solid transparent;transition:background .15s,border-color .15s}
 .nav-btn:active,.nav-btn.active{background:var(--navy2);border-left-color:var(--gold);color:#fff;font-weight:600}
 .nav-owner{border-top:1px solid rgba(255,255,255,.12);margin-top:4px;padding-top:6px}
 .side-owner-tag{font-size:.65rem;color:var(--gold2);padding:4px 16px;letter-spacing:1px}
@@ -70,7 +71,9 @@ footer{background:var(--navy);color:#dfe6ff;text-align:center;padding:12px;font-
 footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
 
 /* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;min-height:40px;padding:8px 14px;font-size:.9rem;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;min-height:40px;padding:8px 14px;font-size:.9rem;font-weight:600;transition:filter .15s,transform .08s,box-shadow .15s;box-shadow:0 1px 3px rgba(13,42,102,.18)}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.07)}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-gold{background:var(--gold);color:var(--navy)}
 .btn-green{background:var(--green);color:#fff}
@@ -102,7 +105,8 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
 .chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chip .cnt{background:rgba(0,0,0,.08);border-radius:8px;padding:0 6px;margin-left:4px;font-size:.7rem}
 .chip.active .cnt{background:rgba(255,255,255,.25)}
-.t-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:8px;margin-bottom:8px}
+.t-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:8px;margin-bottom:8px;box-shadow:0 1px 5px rgba(13,42,102,.06);transition:box-shadow .15s}
+.t-card:hover{box-shadow:0 3px 10px rgba(13,42,102,.12)}
 .t-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .t-top b{font-size:.9rem;color:var(--navy)}
 .badge{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;border-radius:10px;padding:2px 9px}
@@ -113,7 +117,7 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
 
 /* DASHBOARD */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.kpi{border-radius:8px;padding:8px 10px;color:#fff}
+.kpi{border-radius:10px;padding:9px 10px;color:#fff;box-shadow:0 2px 8px rgba(13,42,102,.18)}
 .kpi small{font-size:.7rem;opacity:.9;display:block}
 .kpi b{font-size:1.05rem}
 .kpi-1{background:var(--navy)} .kpi-2{background:var(--green)} .kpi-3{background:var(--orange)} .kpi-4{background:var(--pink)}
@@ -128,12 +132,13 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
 /* MODAL / TOAST */
 .modal{display:none;position:fixed;inset:0;background:rgba(10,16,40,.55);z-index:90;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
-.modal-inner{background:#fff;border-radius:12px;border-top:4px solid var(--gold);max-width:420px;width:100%;padding:16px;max-height:90vh;overflow-y:auto}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 18px;border-radius:20px;font-size:.83rem;z-index:99;display:none;border:1px solid var(--gold);max-width:90vw;text-align:center}
+.modal-inner{background:#fff;border-radius:12px;border-top:4px solid var(--gold);max-width:420px;width:100%;padding:16px;max-height:90vh;overflow-y:auto;animation:popIn .18s ease-out;box-shadow:0 10px 40px rgba(10,16,40,.3)}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 18px;border-radius:20px;font-size:.83rem;z-index:99;display:none;border:1px solid var(--gold);max-width:90vw;text-align:center;box-shadow:0 4px 14px rgba(10,16,40,.35)}
 
 /* INVOICE (A4) */
 .inv-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-#invoicePaper{background:#fff;width:100%;max-width:794px;margin:0 auto;padding:22px 26px;border:1px solid var(--line);border-radius:6px;color:#1c1c4e;font-size:.82rem}
+#invoicePaper{background:#fff;width:100%;max-width:794px;margin:0 auto;padding:22px 26px;border:1px solid var(--line);border-radius:6px;color:#1c1c4e;font-size:.82rem;box-shadow:0 4px 18px rgba(13,42,102,.12)}
 .inv-top{display:flex;align-items:center;gap:12px;border-bottom:3px double var(--navy);padding-bottom:10px}
 .inv-top img{width:70px;height:70px;border-radius:50%;border:2px solid var(--gold)}
 .inv-shop b{font-size:1.2rem;color:var(--navy);display:block}
@@ -206,8 +211,7 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
       <div class="card sec-purple">
         <h3>🏬 পার্টি / দোকানের তথ্য</h3>
         <div class="grid2">
-          <div class="full"><label>দোকান / পার্টির নাম <span class="req">*</span></label><input id="f_party" placeholder="যেমন: মা স্টোর, সিলেট"></div>
-          <div><label>যোগাযোগকারীর নাম <span class="req">*</span></label><input id="f_contact" placeholder="নাম"></div>
+          <div class="full"><label>আপনার / দোকানের নাম <span class="req">*</span></label><input id="f_contact" placeholder="যেমন: মা স্টোর — করিম"></div>
           <div><label>মোবাইল <span class="req">*</span></label><input id="f_mobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
           <div><label>বিকল্প মোবাইল</label><input id="f_alt" type="tel" inputmode="numeric" placeholder="ঐচ্ছিক"></div>
           <div><label>কাঙ্ক্ষিত ডেলিভারি তারিখ</label><input id="f_prefdate" type="date"></div>
@@ -301,6 +305,17 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
   <!-- ============ DASHBOARD (OWNER) ============ -->
   <section class="page" id="page-dashboard">
     <h2 class="page-title" style="color:var(--purple)">📊 ড্যাশবোর্ড</h2>
+    <div class="card sec-blue">
+      <h3>🖼️ কোম্পানি লোগো আপলোড</h3>
+      <div style="display:flex;gap:10px;align-items:center">
+        <img id="logoPreview" alt="লোগো" style="width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);object-fit:contain;background:#fff">
+        <div style="flex:1">
+          <input type="file" id="logoFile" accept="image/*" style="min-height:36px;font-size:.75rem;padding:4px">
+          <button type="button" class="btn btn-danger btn-sm" id="logoReset" style="margin-top:6px">↩ ডিফল্ট লোগো</button>
+        </div>
+      </div>
+      <p style="font-size:.7rem;color:var(--muted);margin-top:5px">লোগো আপলোড করলে সেটি হেডার, সাইডবার ও ইনভয়েসে দেখাবে (এই ডিভাইসে সেভ হয়)।</p>
+    </div>
     <div class="kpis">
       <div class="kpi kpi-1"><small>মোট অর্ডার</small><b id="k_orders">০</b></div>
       <div class="kpi kpi-2"><small>মোট বিক্রি (বাতিল বাদে)</small><b id="k_sales">৳০</b></div>
@@ -318,6 +333,13 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
       <table class="today-tbl">
         <thead><tr><th>সময়</th><th>অর্ডার নং</th><th>পার্টি</th><th>ফোন</th><th>পিস</th><th>মোট</th><th>COD</th><th>পেমেন্ট</th><th>স্ট্যাটাস</th></tr></thead>
         <tbody id="todayBody"><tr><td colspan="9" class="empty">আজ কোনো অর্ডার নেই</td></tr></tbody>
+      </table>
+    </div>
+    <h3 style="font-size:.95rem;color:var(--navy);margin:12px 0 6px">📋 সব অর্ডারের লিস্ট (মোট <span id="allCount">০</span>টি) — ✏️ চাপলে এডিট হবে</h3>
+    <div class="tbl-scroll">
+      <table class="today-tbl">
+        <thead><tr><th>তারিখ</th><th>অর্ডার নং</th><th>নাম</th><th>ফোন</th><th>পিস</th><th>মোট</th><th>COD</th><th>পেমেন্ট</th><th>স্ট্যাটাস</th><th>এডিট</th></tr></thead>
+        <tbody id="allBody"><tr><td colspan="10" class="empty">কোনো অর্ডার নেই</td></tr></tbody>
       </table>
     </div>
   </section>
@@ -371,6 +393,40 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
     <p style="font-size:.78rem;color:var(--muted);margin-bottom:8px">নিচের ছবিটি লং-প্রেস করে সেভ করতে পারবেন।</p>
     <div id="invImgBox"></div>
     <button class="btn btn-navy btn-block" style="margin-top:10px" id="invImgClose">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- ORDER EDIT MODAL (ADMIN) -->
+<div class="modal" id="editModal">
+  <div class="modal-inner" style="max-width:600px">
+    <h3 style="color:var(--navy);margin-bottom:8px">✏️ অর্ডার এডিট — <span id="editOrderNo"></span></h3>
+    <div class="grid2">
+      <div class="full"><label>আপনার / দোকানের নাম <span class="req">*</span></label><input id="e_contact"></div>
+      <div><label>মোবাইল <span class="req">*</span></label><input id="e_mobile" inputmode="numeric"></div>
+      <div><label>বিকল্প মোবাইল</label><input id="e_alt" inputmode="numeric"></div>
+      <div><label>এলাকা</label><select id="e_area"></select></div>
+      <div><label>জেলা</label><input id="e_district"></div>
+      <div class="full"><label>সম্পূর্ণ ঠিকানা</label><textarea id="e_address" rows="2"></textarea></div>
+      <div><label>থানা / উপজেলা</label><input id="e_thana"></div>
+      <div><label>কুরিয়ার</label><select id="e_courier"></select></div>
+      <div><label>কুরিয়ার পয়েন্ট</label><input id="e_courierpoint"></div>
+      <div><label>কাঙ্ক্ষিত ডেলিভারি তারিখ</label><input id="e_prefdate" type="date"></div>
+      <div><label>পেমেন্ট</label><select id="e_payment"></select></div>
+      <div><label>অগ্রিম (৳)</label><input id="e_advance" inputmode="decimal"></div>
+      <div><label>নোট</label><input id="e_note"></div>
+    </div>
+    <h4 style="font-size:.85rem;color:var(--green);margin:8px 0 6px">📦 পণ্যের তালিকা</h4>
+    <div id="editItemsBox"></div>
+    <button type="button" class="btn btn-outline btn-sm" id="editAddItem">＋ পণ্য যোগ করুন</button>
+    <div id="summaryBox" style="margin-top:8px">
+      <div class="sum-row"><span>মোট পিস</span><b id="e_pieces">০</b></div>
+      <div class="sum-row total"><span>সর্বমোট</span><span id="e_grand">৳০</span></div>
+      <div class="sum-row" style="color:var(--red)"><span><b>বাকি (COD)</b></span><b id="e_due">৳০</b></div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <button class="btn btn-outline" id="editCancel">বাতিল</button>
+      <button class="btn btn-green" id="editSave">💾 আপডেট সেভ করুন</button>
+    </div>
   </div>
 </div>
 
@@ -587,8 +643,7 @@ $("orderForm").addEventListener("submit", function(e){
   e.preventDefault();
   var c = calc();
   var errs = [];
-  if (!$("f_party").value.trim()) errs.push("দোকান / পার্টির নাম লিখুন");
-  if (!$("f_contact").value.trim()) errs.push("যোগাযোগকারীর নাম লিখুন");
+  if (!$("f_contact").value.trim()) errs.push("আপনার / দোকানের নাম লিখুন");
   if (!phoneOk($("f_mobile").value)) errs.push("সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");
   if (!$("f_district").value.trim()) errs.push("জেলার নাম লিখুন");
   if (!$("f_thana").value.trim()) errs.push("থানা / উপজেলার নাম লিখুন");
@@ -615,7 +670,7 @@ $("orderForm").addEventListener("submit", function(e){
     orderNo: Store.nextNo(),
     createdAt: new Date().toISOString(),
     status: "new",
-    party: $("f_party").value.trim(),
+    party: $("f_contact").value.trim(),
     contact: $("f_contact").value.trim(),
     mobile: toEn($("f_mobile").value.trim()),
     alt: toEn($("f_alt").value.trim()),
@@ -782,7 +837,7 @@ function orderCard(o, page, owner){
 function ownerExtra(o){
   return '<select class="t-sel" data-status="' + o.id + '">' +
     STATUSES.map(function(s){ return '<option value="' + s.k + '"' + (s.k === o.status ? " selected" : "") + ">" + s.label + "</option>"; }).join("") +
-    '</select><button class="btn btn-outline btn-sm" data-notify="' + o.id + '">💬 নোটিফাই</button>' +
+    '</select><button class="btn btn-navy btn-sm" data-edit="' + o.id + '">✏️ এডিট</button><button class="btn btn-outline btn-sm" data-notify="' + o.id + '">💬 নোটিফাই</button>' +
     '<button class="btn btn-danger btn-sm" data-del="' + o.id + '">🗑️ ডিলিট</button>';
 }
 function bindCardEvents(box, page, owner){
@@ -796,6 +851,10 @@ function bindCardEvents(box, page, owner){
   var sels = box.querySelectorAll("[data-status]");
   for (var k = 0; k < sels.length; k++){
     (function(s){ s.addEventListener("change", function(){ Store.update(s.getAttribute("data-status"), {status: s.value}); toast("স্ট্যাটাস আপডেট হয়েছে"); }); })(sels[k]);
+  }
+  var edits = box.querySelectorAll("[data-edit]");
+  for (var q = 0; q < edits.length; q++){
+    (function(b){ b.addEventListener("click", function(){ openEdit(b.getAttribute("data-edit")); }); })(edits[q]);
   }
   var dels = box.querySelectorAll("[data-del]");
   for (var m = 0; m < dels.length; m++){
@@ -956,6 +1015,17 @@ function renderDashboard(){
     var t = new Date(o.createdAt);
     return "<tr><td>" + toBn(String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0")) + "</td><td>" + esc(o.orderNo) + "</td><td>" + esc(o.party) + "</td><td>" + toBn(o.mobile) + "</td><td>" + toBn(o.pieces) + "</td><td>" + taka(o.grand) + "</td><td>" + taka(o.payment === "cod" ? o.due : 0) + "</td><td>" + PAY_LABEL[o.payment] + '</td><td><span class="badge" style="background:' + st.c + '">' + st.label + "</span></td></tr>";
   }).join("");
+  $("allCount").textContent = toBn(list.length);
+  var allBox = $("allBody");
+  if (!list.length){ allBox.innerHTML = '<tr><td colspan="10" class="empty">কোনো অর্ডার নেই</td></tr>'; }
+  else {
+    allBox.innerHTML = list.map(function(o){
+      var st = STATUSES.find(function(s){ return s.k === o.status; }) || STATUSES[0];
+      return "<tr><td>" + new Date(o.createdAt).toLocaleDateString("bn-IN") + "</td><td>" + esc(o.orderNo) + "</td><td>" + esc(o.party) + "</td><td>" + toBn(o.mobile) + "</td><td>" + toBn(o.pieces) + "</td><td>" + taka(o.grand) + "</td><td>" + taka(o.payment === "cod" ? o.due : 0) + "</td><td>" + PAY_LABEL[o.payment] + '</td><td><span class="badge" style="background:' + st.c + '">' + st.label + '</span></td><td><button class="btn btn-navy btn-sm" data-edit="' + o.id + '">✏️</button></td></tr>';
+    }).join("");
+    var eb = allBox.querySelectorAll("[data-edit]");
+    for (var e2 = 0; e2 < eb.length; e2++){ (function(b){ b.addEventListener("click", function(){ openEdit(b.getAttribute("data-edit")); }); })(eb[e2]); }
+  }
 }
 function last7(){
   var days = [];
@@ -1006,6 +1076,166 @@ document.addEventListener("ordersChanged", function(){
   if ($("page-tracking").classList.contains("active")) renderTracking();
   if ($("page-dashboard").classList.contains("active")) renderDashboard();
   if ($("page-myorders").classList.contains("active")) renderMyOrders();
+});
+
+/* ================= ADMIN: LOGO UPLOAD ================= */
+var DEFAULT_LOGO = LOGO_SRC;
+function applyLogo(src){ LOGO_SRC = src; $("hdrLogo").src = src; $("sideLogo").src = src; }
+var savedLogo = null;
+try { savedLogo = localStorage.getItem("sbw_logo"); } catch(e){}
+if (savedLogo) applyLogo(savedLogo);
+$("logoPreview").src = $("hdrLogo").src;
+$("logoFile").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement("canvas");
+      var sc = Math.min(1, 256 / Math.max(img.width, img.height));
+      c.width = Math.max(1, Math.round(img.width * sc));
+      c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      var du = c.toDataURL("image/png");
+      try { localStorage.setItem("sbw_logo", du); } catch(err){ toast("লোগোটি খুব বড় হয়ে যাচ্ছে — ছোট সাইজের ছবি দিন"); return; }
+      applyLogo(du); $("logoPreview").src = du; toast("✅ লোগো সেট হয়েছে");
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(f);
+});
+$("logoReset").addEventListener("click", function(){
+  try { localStorage.removeItem("sbw_logo"); } catch(e){}
+  applyLogo(DEFAULT_LOGO); $("logoPreview").src = DEFAULT_LOGO; toast("ডিফল্ট লোগো ফিরিয়ে দেওয়া হয়েছে");
+});
+
+/* ================= ADMIN: ORDER EDIT ================= */
+var editOrderId = null, editBox = $("editItemsBox");
+(function initEditSelects(){
+  $("e_area").innerHTML = $("f_area").innerHTML;
+  $("e_courier").innerHTML = $("f_courier").innerHTML;
+  $("e_payment").innerHTML = $("f_payment").innerHTML;
+})();
+function openEdit(id){
+  var o = Store.get(id);
+  if (!o){ toast("অর্ডার পাওয়া যায়নি"); return; }
+  editOrderId = id;
+  $("editOrderNo").textContent = o.orderNo;
+  $("e_contact").value = o.party || "";
+  $("e_mobile").value = o.mobile || "";
+  $("e_alt").value = o.alt || "";
+  $("e_area").value = o.area || "inside";
+  $("e_district").value = o.district || "";
+  $("e_thana").value = o.thana || "";
+  $("e_address").value = o.address || "";
+  $("e_courier").value = o.courier || "";
+  $("e_courierpoint").value = o.courierPoint || "";
+  $("e_prefdate").value = o.prefDate || "";
+  $("e_payment").value = o.payment || "cod";
+  $("e_advance").value = o.advance || 0;
+  $("e_note").value = o.note || "";
+  editBox.innerHTML = "";
+  o.items.forEach(function(it){ addEditItem(it); });
+  if (!o.items.length) addEditItem();
+  recalcEdit();
+  $("editModal").classList.add("show");
+}
+function addEditItem(d){
+  var it = d || {name:"", fabric:"", size:"", color:"", qty:"", price:""};
+  var row = document.createElement("div");
+  row.className = "item-row";
+  row.innerHTML =
+    '<div class="ir-head"><b>🧕 পণ্য</b><button type="button" class="item-del">✕</button></div>' +
+    '<div class="grid2">' +
+    '<div class="full"><label>নাম / ডিজাইন কোড</label><input class="e_name"></div>' +
+    '<div><label>কাপড়</label><input class="e_fabric"></div>' +
+    '<div><label>সাইজ</label><input class="e_size"></div>' +
+    '<div><label>রং</label><input class="e_color"></div>' +
+    '<div><label>পিস</label><input class="e_qty" inputmode="numeric"></div>' +
+    '<div><label>দাম/পিস (৳)</label><input class="e_price" inputmode="decimal"></div>' +
+    '<div class="full ir-total">লাইন মোট: <span class="e_total">৳০</span></div>' +
+    '</div>';
+  row.querySelector(".e_name").value = it.name; row.querySelector(".e_fabric").value = it.fabric;
+  row.querySelector(".e_size").value = it.size; row.querySelector(".e_color").value = it.color;
+  row.querySelector(".e_qty").value = it.qty; row.querySelector(".e_price").value = it.price;
+  row.querySelector(".item-del").addEventListener("click", function(){ row.remove(); recalcEdit(); });
+  editBox.appendChild(row);
+}
+$("editAddItem").addEventListener("click", function(){ addEditItem(); recalcEdit(); });
+$("editModal").addEventListener("input", function(){ recalcEdit(); });
+$("e_area").addEventListener("change", function(){ recalcEdit(); });
+function recalcEdit(){
+  var items = readEditItems();
+  var pieces = 0, subtotal = 0, i;
+  for (i = 0; i < items.length; i++){ pieces += items[i].qty; subtotal += items[i].qty * items[i].price; }
+  var discount = pieces >= DISCOUNT_MIN_PCS ? Math.round(subtotal * DISCOUNT_RATE) : 0;
+  var area = $("e_area").value;
+  var delivery = subtotal >= FREE_DELIV_AMT ? 0 : (subtotal > 0 ? (area === "inside" ? DELIV_IN : DELIV_OUT) : 0);
+  var grand = subtotal - discount + delivery;
+  var advance = Math.min(num($("e_advance").value), grand);
+  var due = Math.max(0, grand - advance);
+  var rows = editBox.children;
+  for (i = 0; i < rows.length; i++){
+    var it = items[i];
+    rows[i].querySelector(".e_total").textContent = taka(it ? it.qty * it.price : 0);
+  }
+  $("e_pieces").textContent = toBn(pieces);
+  $("e_grand").textContent = taka(grand);
+  $("e_due").textContent = taka(due);
+  return {items: items, pieces: pieces, subtotal: subtotal, discount: discount, delivery: delivery, grand: grand, advance: advance, due: due};
+}
+function readEditItems(){
+  var rows = editBox.children, out = [];
+  for (var i = 0; i < rows.length; i++){
+    var r = rows[i];
+    out.push({
+      name: r.querySelector(".e_name").value.trim(),
+      fabric: r.querySelector(".e_fabric").value.trim(),
+      size: r.querySelector(".e_size").value.trim(),
+      color: r.querySelector(".e_color").value.trim(),
+      qty: num(r.querySelector(".e_qty").value),
+      price: num(r.querySelector(".e_price").value)
+    });
+  }
+  return out.filter(function(it){ return it.name || it.qty || it.price; });
+}
+$("editCancel").addEventListener("click", function(){ $("editModal").classList.remove("show"); });
+$("editSave").addEventListener("click", function(){
+  var o = Store.get(editOrderId);
+  if (!o) return;
+  var c = recalcEdit();
+  var errs = [];
+  if (!$("e_contact").value.trim()) errs.push("নাম লিখুন");
+  if (!phoneOk($("e_mobile").value)) errs.push("সঠিক মোবাইল নম্বর দিন");
+  if (!$("e_district").value.trim()) errs.push("জেলা লিখুন");
+  if (!$("e_address").value.trim()) errs.push("ঠিকানা লিখুন");
+  if (!c.items.length) errs.push("অন্তত একটি পণ্য রাখুন");
+  for (var i = 0; i < c.items.length; i++){
+    if (!c.items[i].name) errs.push("পণ্য #" + toBn(i+1) + ": নাম দিন");
+    if (c.items[i].qty <= 0) errs.push("পণ্য #" + toBn(i+1) + ": পিস দিন");
+    if (c.items[i].price <= 0) errs.push("পণ্য #" + toBn(i+1) + ": দাম দিন");
+  }
+  if (errs.length){ toast("⚠️ " + errs[0]); return; }
+  Store.update(editOrderId, {
+    party: $("e_contact").value.trim(),
+    contact: $("e_contact").value.trim(),
+    mobile: toEn($("e_mobile").value.trim()),
+    alt: toEn($("e_alt").value.trim()),
+    area: $("e_area").value,
+    district: $("e_district").value.trim(),
+    thana: $("e_thana").value.trim(),
+    address: $("e_address").value.trim(),
+    courier: $("e_courier").value,
+    courierPoint: $("e_courierpoint").value.trim(),
+    prefDate: $("e_prefdate").value,
+    payment: $("e_payment").value,
+    note: $("e_note").value.trim(),
+    items: c.items, pieces: c.pieces, subtotal: c.subtotal, discount: c.discount,
+    delivery: c.delivery, grand: c.grand, advance: c.advance, due: c.due
+  });
+  $("editModal").classList.remove("show");
+  toast("✅ অর্ডার আপডেট হয়েছে");
 });
 
 /* ================= INIT ================= */
