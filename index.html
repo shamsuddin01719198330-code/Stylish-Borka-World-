@@ -206,8 +206,7 @@ footer b{color:var(--gold2)} footer a{color:var(--gold2);text-decoration:none}
       <div class="card sec-purple">
         <h3>🏬 পার্টি / দোকানের তথ্য</h3>
         <div class="grid2">
-          <div class="full"><label>দোকান / পার্টির নাম <span class="req">*</span></label><input id="f_party" placeholder="যেমন: মা স্টোর, সিলেট"></div>
-          <div><label>যোগাযোগকারীর নাম <span class="req">*</span></label><input id="f_contact" placeholder="নাম"></div>
+          <div class="full"><label>আপনার / দোকানের নাম <span class="req">*</span></label><input id="f_contact" placeholder="যেমন: মা স্টোর — করিম"></div>
           <div><label>মোবাইল <span class="req">*</span></label><input id="f_mobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
           <div><label>বিকল্প মোবাইল</label><input id="f_alt" type="tel" inputmode="numeric" placeholder="ঐচ্ছিক"></div>
           <div><label>কাঙ্ক্ষিত ডেলিভারি তারিখ</label><input id="f_prefdate" type="date"></div>
@@ -587,8 +586,7 @@ $("orderForm").addEventListener("submit", function(e){
   e.preventDefault();
   var c = calc();
   var errs = [];
-  if (!$("f_party").value.trim()) errs.push("দোকান / পার্টির নাম লিখুন");
-  if (!$("f_contact").value.trim()) errs.push("যোগাযোগকারীর নাম লিখুন");
+  if (!$("f_contact").value.trim()) errs.push("আপনার / দোকানের নাম লিখুন");
   if (!phoneOk($("f_mobile").value)) errs.push("সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");
   if (!$("f_district").value.trim()) errs.push("জেলার নাম লিখুন");
   if (!$("f_thana").value.trim()) errs.push("থানা / উপজেলার নাম লিখুন");
@@ -615,7 +613,7 @@ $("orderForm").addEventListener("submit", function(e){
     orderNo: Store.nextNo(),
     createdAt: new Date().toISOString(),
     status: "new",
-    party: $("f_party").value.trim(),
+    party: $("f_contact").value.trim(),
     contact: $("f_contact").value.trim(),
     mobile: toEn($("f_mobile").value.trim()),
     alt: toEn($("f_alt").value.trim()),
